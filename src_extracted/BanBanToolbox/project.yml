@@ -1,0 +1,30 @@
+name: BanBanToolbox
+options:
+  bundleIdPrefix: com.banban
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+targets:
+  BanBanToolbox:
+    type: application
+    platform: iOS
+    sources:
+      - path: BanBanToolbox
+    resources:
+      - path: BanBanToolbox/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.banban.toolbox
+        PRODUCT_NAME: 板板工具箱
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "3"
+        INFOPLIST_KEY_CFBundleDisplayName: 板板工具箱
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIBackgroundModes:
+          - audio
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
