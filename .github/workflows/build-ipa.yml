@@ -40,21 +40,7 @@ jobs:
           fi
 
           RAW_JSON=$(xcodebuild -list -json "$FLAG" "$TARGET" 2>/dev/null || true)
-          SCHEME=$(printf '%s' "$RAW_JSON" | python3 -c '
-import sys, json
-raw = sys.stdin.read().strip()
-if not raw:
-    sys.exit(0)
-try:
-    d = json.loads(raw)
-except Exception:
-    sys.exit(0)
-for k in ("workspace", "project"):
-    schemes = d.get(k, {}).get("schemes") or []
-    if schemes:
-        print(schemes[0])
-        break
-' || true)
+          SCHEME=$(printf '%s' "$RAW_JSON" | python3 -c "import sys, json; raw = sys.stdin.read().strip(); d = json.loads(raw) if raw else {}; print(((d.get('workspace', {}).get('schemes') or d.get('project', {}).get('schemes') or [''])[0]))" 2>/dev/null || true)
 
           if [ -z "$SCHEME" ]; then
             xcodebuild -list "$FLAG" "$TARGET" || true
